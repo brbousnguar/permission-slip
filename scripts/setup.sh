@@ -29,11 +29,12 @@ systemctl --user restart permission-slip-mock.service
 # 3. Provider profiles and providers. The token goes from the env file
 #    straight into OpenShell; the sandbox only ever sees a placeholder.
 for p in household-mail household-bank; do
-  openshell profile lint -f "$REPO/policy/providers/$p.yaml" >/dev/null
   if openshell profile describe "$p" >/dev/null 2>&1; then
+    # lint refuses an id that already exists, so only a new profile is linted
     openshell profile import -f "$REPO/policy/providers/$p.yaml" --update >/dev/null 2>&1 \
       || echo "profile $p: exists (update by hand if it changed)"
   else
+    openshell profile lint -f "$REPO/policy/providers/$p.yaml" >/dev/null
     openshell profile import -f "$REPO/policy/providers/$p.yaml" >/dev/null
   fi
 done
@@ -50,3 +51,19 @@ echo "providers: $(openshell provider list 2>/dev/null | grep -c household) hous
 openshell settings set --global --key agent_policy_proposals_enabled --value true --yes >/dev/null
 openshell settings set --global --key proposal_approval_mode --value manual --yes >/dev/null
 echo "advisor: on, manual approval"
+
+# 5. The sandbox image, in the elf's own rootless Podman storage.
+if ! podman image exists localhost/permission-slip-elf:0.1; then
+  podman build -t localhost/permission-slip-elf:0.1 "$REPO/sandbox" >/dev/null
+fi
+echo "image: localhost/permission-slip-elf:0.1"
+
+# 6. The sign-off service: its own venv, a user service on loopback.
+VENV="$HOME/permission-slip-venv"
+[[ -x "$VENV/bin/python" ]] || python3 -m venv "$VENV"
+"$VENV/bin/pip" install -q -r "$REPO/signoff/requirements.txt"
+install -m 644 "$REPO/deploy/permission-slip-signoff.service" "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user enable --now permission-slip-signoff.service >/dev/null
+systemctl --user restart permission-slip-signoff.service
+echo "sign-off: http://127.0.0.1:17680 (phone: tailscale serve, see README)"

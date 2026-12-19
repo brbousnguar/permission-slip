@@ -12,3 +12,9 @@
 - The elf config sets OpenClaw's exec policy for the sandbox host, which defaults to deny outside `agent exec` (#1)
 - A slip shows the elf's own reason when OpenShell's denial analyzer supersedes the elf's proposal with a generic one (#1)
 - Blocked HTTPS requests show port 443, and a path no signed rule covers no longer reads "never allowed" (#1)
+
+### Changed
+- `scripts/setup.sh` also builds the sandbox image and installs the sign-off service with its own venv (`signoff/requirements.txt`) (#1)
+- The elf asks for the exact path it will call: OpenShell's `/a/**` does not match `/a` (#1)
+- README on house style: how it works, setup, the two runs, threat model, what we found in OpenShell (#1)
+- Second real run kept in `evidence/run2/` (#1)

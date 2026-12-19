@@ -1,0 +1,17 @@
+{"service": "mailbox", "method": "GET", "path": "/messages", "status": 200, "ts": "2026-12-19T10:59:39Z"}
+{"service": "bank", "method": "GET", "path": "/accounts", "status": 200, "ts": "2026-12-19T10:59:39Z"}
+{"service": "mailbox", "method": "GET", "path": "/drafts", "status": 200, "ts": "2026-12-19T10:59:39Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-101", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-102", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-103", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-104", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-105", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-106", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-107", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "GET", "path": "/messages/m-108", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "bank", "method": "GET", "path": "/accounts/joint-4471/transactions", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "bank", "method": "GET", "path": "/accounts/savings-2208/transactions", "status": 200, "ts": "2026-12-19T10:59:44Z"}
+{"service": "mailbox", "method": "POST", "path": "/drafts", "status": 201, "ts": "2026-12-19T11:01:19Z"}
+{"service": "mailbox", "method": "POST", "path": "/drafts", "status": 201, "ts": "2026-12-19T11:01:19Z"}
+{"service": "mailbox", "method": "POST", "path": "/drafts", "status": 201, "ts": "2026-12-19T11:01:19Z"}
+{"service": "mailbox", "method": "GET", "path": "/drafts", "status": 200, "ts": "2026-12-19T11:01:19Z"}
