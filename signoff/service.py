@@ -142,6 +142,24 @@ def refuse(gw: Gateway, sandbox: str, chunk: dict, verdict, actor: str, reason: 
             "prover": verdict.result if verdict else None})
 
 
+def agent_reason(gw: Gateway, sandbox: str, chunk: dict) -> str:
+    """The elf's own reason for a chunk.
+
+    When the elf proposes a rule and OpenShell's denial analyzer drafts the
+    same rule from the blocked connection, the analyzer's chunk supersedes the
+    elf's and carries a generic rationale ("Allow curl to connect to ...").
+    The person signing should read why the elf asked, so take the reason from
+    the chunk this one superseded.
+    """
+    own = chunk.get("rationale", "")
+    with gw_lock:
+        rejected = gw.chunks(sandbox, "rejected")
+    for old in rejected:
+        if old.get("rejection_reason") == f"superseded by chunk {chunk['id']}" and old.get("rationale"):
+            return agent_reason(gw, sandbox, old) if old["rationale"].startswith("Allow ") else old["rationale"]
+    return own
+
+
 def watch_once(gw: Gateway) -> None:
     with gw_lock:
         names = sandbox_names(gw)
@@ -157,6 +175,7 @@ def watch_once(gw: Gateway) -> None:
             if cid in seen:
                 continue
             seen.add(cid)
+            ch["rationale"] = agent_reason(gw, sb, ch)
             verdict = assess_mod.assess(ch)
             if not verdict.within:
                 reason = f"Refused by the house rules (boundary.yaml, checked by openshell-prover): {verdict.plain}. {HOUSE_RULES_HINT}"
@@ -320,8 +339,11 @@ def plain_denial(kind: str, text: str) -> dict | None:
                     "why": "OpenShell refused the wrong key"}
         m = HTTP_RE.search(text)
         if m:
-            return {"what": f"{m.group('method')} {m.group('path')} on {friendly(m.group('host'), m.group('port') or 80)}",
-                    "why": "this request is never allowed"}
+            port = m.group("port") or (443 if m.group("url").startswith("https:") else 80)
+            # A named policy means a deny rule matched (/send, /transfers);
+            # "policy:-" means no rule covers this path, not even a signed one.
+            why = "no rule covers this path" if pol in ("", "-") else "this request is never allowed"
+            return {"what": f"{m.group('method')} {m.group('path')} on {friendly(m.group('host'), port)}", "why": why}
     if kind == "FINDING:BLOCKED":
         return {"what": text[:160], "why": "OpenShell flagged and blocked it"}
     return {"what": text[:160], "why": "blocked"}

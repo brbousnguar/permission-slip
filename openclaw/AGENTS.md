@@ -45,9 +45,12 @@ not in this sandbox; follow these steps instead.
        "name": "<snake_case_name>",
        "endpoints": [{"host": "<exact host>", "port": 443, "protocol": "rest",
          "enforcement": "enforce",
-         "rules": [{"allow": {"method": "GET", "path": "<narrowest path>/**"}}]}],
+         "rules": [{"allow": {"method": "GET", "path": "<exact path you will call>"}}]}],
        "binaries": [{"path": "/usr/bin/curl"}]}}}]}'
    ```
+
+   The path is matched without the query string. `/a/**` matches `/a/b` but
+   not `/a` itself, so name the exact path you will call.
 
 2. Keep `accepted_chunk_ids[0]` and wait for a person:
    `curl -sS "http://policy.local/v1/proposals/<id>/wait?timeout=300"`.

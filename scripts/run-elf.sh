@@ -28,7 +28,7 @@ umask 077
 # OpenClaw wants the policy owned by the operator, not writable by others,
 # and outside any agent workspace.
 install -m 600 "$REPO/policy/baseline.yaml" "$CONF/baseline.yaml"
-sed "s#__HOME__#$HOME#g" "$REPO/openclaw/elf.config.json.tmpl" > "$CONF/openclaw-elf.json"
+sed -e "s#__HOME__#$HOME#g" -e "s#__WS__#$WS#g" "$REPO/openclaw/elf.config.json.tmpl" > "$CONF/openclaw-elf.json"
 cp "$REPO/openclaw/AGENTS.md" "$WS/AGENTS.md"
 cp "$TASK" "$RUN/task.md"
 
@@ -41,12 +41,17 @@ openshell sandbox list 2>/dev/null | awk 'NR>1 {print $1}' | sort > "$RUN/sandbo
 say "Run the elf"
 start=$(date +%s)
 set +e
+# `openclaw agent exec` loads no plugins (its startup policy is
+# loadPlugins: never), so the OpenShell backend never registers there.
+# `agent --local` loads them; the pinned config comes in through
+# OPENCLAW_CONFIG_PATH and the workspace through agents.defaults.workspace.
 (
   set -a; . "$CONF/anthropic.env"; set +a
-  exec openclaw agent exec \
-    --config "$CONF/openclaw-elf.json" --auth-env-only \
-    --model "$MODEL" --thinking adaptive --timeout 1500 \
-    --cwd "$WS" --message-file "$TASK" --json
+  cd "$WS"
+  OPENCLAW_CONFIG_PATH="$CONF/openclaw-elf.json" exec openclaw agent --local \
+    --agent main --session-id "elf-$RUN_ID" \
+    --model "$MODEL" --thinking "${PS_THINKING:-medium}" --timeout 1500 \
+    --message-file "$TASK" --json
 ) > "$RUN/openclaw-result.json" 2> "$RUN/openclaw-stderr.log"
 rc=$?
 set -e
