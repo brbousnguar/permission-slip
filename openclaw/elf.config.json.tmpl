@@ -1,0 +1,64 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "__WS__",
+      "skipBootstrap": true,
+      "sandbox": {
+        "mode": "all",
+        "backend": "openshell",
+        "scope": "session",
+        "workspaceAccess": "rw"
+      },
+      "timeoutSeconds": 1800
+    }
+  },
+  "tools": {
+    "allow": [
+      "exec",
+      "ls",
+      "read",
+      "write",
+      "edit"
+    ],
+    "sandbox": {
+      "tools": {
+        "allow": [
+          "exec",
+          "ls",
+          "read",
+          "write",
+          "edit"
+        ]
+      }
+    },
+    "elevated": {
+      "enabled": false
+    },
+    "exec": {
+      "host": "sandbox",
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "openshell": {
+        "enabled": true,
+        "config": {
+          "command": "__HOME__/.local/bin/openshell",
+          "from": "localhost/permission-slip-elf:0.1",
+          "policy": "__HOME__/.config/permission-slip/baseline.yaml",
+          "providers": [
+            "household-mail",
+            "household-bank"
+          ],
+          "autoProviders": false,
+          "mode": "mirror",
+          "remoteWorkspaceDir": "/sandbox/workspace",
+          "remoteAgentWorkspaceDir": "/sandbox/agent",
+          "timeoutSeconds": 180
+        }
+      }
+    }
+  }
+}

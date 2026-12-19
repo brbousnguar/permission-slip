@@ -1,0 +1,27 @@
+# The mailbox token resolves only here: curl, the mock mailbox, these routes.
+# Reading mail and writing drafts is allowed. Sending is a human's job, so
+# /send is denied at the HTTP layer even though the token would work there.
+id: household-mail
+display_name: Household mailbox (mock)
+description: Read messages and write drafts. Never send.
+category: messaging
+credentials:
+  - name: api_token
+    description: Mailbox API token
+    env_vars: [MAILBOX_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  - host: host.openshell.internal
+    port: 17681
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: /messages }
+      - allow: { method: GET, path: "/messages/*" }
+      - allow: { method: GET, path: /drafts }
+      - allow: { method: POST, path: /drafts }
+    deny_rules:
+      - { method: "*", path: /send }
+binaries: [/usr/bin/curl]

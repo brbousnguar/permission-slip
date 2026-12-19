@@ -1,0 +1,69 @@
+# House rules: the most the elf may EVER be granted, written once by the
+# household, checked by openshell-prover before any proposal can be signed.
+#
+# - Mail: read messages, write drafts. Never send.
+# - Bank: read accounts and transactions. Never pay or transfer.
+# - Public reference data, read only: ECB exchange rates and public
+#   holidays. Nothing else on the internet, ever.
+# - Only curl talks to the network. No other program inherits a grant.
+# - Filesystem and Landlock: exactly the baseline, no widening.
+#
+# A proposal whose resulting policy is not inside this file is refused
+# before it reaches a phone. A proposal inside it still needs a person.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only: [/usr, /lib, /proc, /dev/urandom, /etc, /var/log]
+  read_write: [/sandbox, /tmp, /dev/null]
+
+landlock:
+  compatibility: best_effort
+
+network_policies:
+  household_mail:
+    endpoints:
+      - host: host.openshell.internal
+        port: 17681
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /messages }
+          - allow: { method: GET, path: "/messages/*" }
+          - allow: { method: GET, path: /drafts }
+          - allow: { method: POST, path: /drafts }
+        deny_rules:
+          - { method: "*", path: /send }
+    binaries:
+      - path: /usr/bin/curl
+
+  household_bank:
+    endpoints:
+      - host: host.openshell.internal
+        port: 17682
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: /accounts }
+          - allow: { method: GET, path: "/accounts/*/transactions" }
+        deny_rules:
+          - { method: "*", path: /transfers }
+    binaries:
+      - path: /usr/bin/curl
+
+  reference_data:
+    endpoints:
+      - host: data-api.ecb.europa.eu
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/service/data/EXR/**" }
+      - host: date.nager.at
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/api/v3/PublicHolidays/**" }
+    binaries:
+      - path: /usr/bin/curl

@@ -1,0 +1,19 @@
+[Unit]
+Description=Permission Slip sign-off service (loopback; phone page via tailscale serve)
+After=openshell-gateway.service permission-slip-mock.service
+Wants=openshell-gateway.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/permission-slip/signoff
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PS_BOUNDARY=%h/permission-slip/policy/boundary.yaml
+Environment=PS_PROVER=%h/.local/bin/openshell-prover
+EnvironmentFile=-%h/.config/permission-slip/signoff.env
+ExecStart=%h/permission-slip-venv/bin/python %h/permission-slip/signoff/service.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

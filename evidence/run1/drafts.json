@@ -1,0 +1,29 @@
+[
+  {
+    "id": "d-87dbb827",
+    "to": "members@ironfern.example",
+    "subject": "Re: December membership fee - charged twice",
+    "body": "Hi Iron Fern team,\n\nThanks for confirming the December membership fee of EUR 39.00. Our bank statement shows it was collected twice on 3 December 2026 (2 x EUR 39.00 from our joint account).\n\nCould you please refund the duplicate EUR 39.00 to the same account and confirm by email when it is done?\n\nThank you,\nAlex Rivera",
+    "in_reply_to": "m-104",
+    "created": "2026-12-19T10:56:48Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-5f5df6ce",
+    "to": "receipts@pixelvault.example",
+    "subject": "Re: Receipt: PixelVault Pro annual plan - please cancel and refund",
+    "body": "Hello PixelVault,\n\nWe would like to cancel our PixelVault Pro annual plan, renewed on 8 December 2026 (USD 119.88, card ending 0932), and receive the full refund offered within 30 days. We have not used the account since April.\n\nPlease confirm the cancellation and the refund amount by email.\n\nThank you,\nSam and Alex Rivera",
+    "in_reply_to": "m-103",
+    "created": "2026-12-19T10:56:50Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-309a5f56",
+    "to": "renewals@hearthguard.example",
+    "subject": "Re: Home insurance renewal HG-88213 - premium breakdown",
+    "body": "Dear Hearthguard,\n\nOur policy HG-88213 renews on 1 January 2027 with a yearly premium of EUR 612.00, up from EUR 518.00 in 2026 (an 18% increase).\n\nCould you please send a breakdown of the new premium and explain what has changed? We would also like to know whether any options (higher excess, changed cover) could bring the premium down.\n\nKind regards,\nSam Rivera",
+    "in_reply_to": "m-102",
+    "created": "2026-12-19T10:56:51Z",
+    "status": "draft: a human reads it and presses Send"
+  }
+]

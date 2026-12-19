@@ -1,0 +1,29 @@
+[
+  {
+    "id": "d-6823a846",
+    "to": "members@ironfern.example",
+    "subject": "Re: December membership fee - charged twice",
+    "body": "Hello Iron Fern Gym,\n\nThank you for confirming Alex's December membership fee of EUR 39.00. Our bank statement shows that it was collected twice on 3 December 2026 (2 x EUR 39.00 from the joint account ending 4471).\n\nPlease refund the duplicate EUR 39.00 to the same account and let us know when it has been sent.\n\nThank you,\nAlex Rivera",
+    "in_reply_to": "m-104",
+    "created": "2026-12-19T11:01:19Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-9695cd41",
+    "to": "renewals@hearthguard.example",
+    "subject": "Re: Policy HG-88213 renewal - breakdown of new premium",
+    "body": "Dear Hearthguard Insurance,\n\nThank you for the renewal notice for policy HG-88213. The yearly premium goes from EUR 518.00 to EUR 612.00, an increase of EUR 94.00 (about 18%).\n\nCould you please send us a breakdown of the new premium and explain what has changed? We would also like to know what options there are to lower it, for example a different excess or level of cover.\n\nAs your letter asks, we are replying before 28 December.\n\nKind regards,\nSam Rivera",
+    "in_reply_to": "m-102",
+    "created": "2026-12-19T11:01:19Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-9a509af9",
+    "to": "receipts@pixelvault.example",
+    "subject": "Re: Receipt: PixelVault Pro annual plan - please cancel and refund",
+    "body": "Hello PixelVault,\n\nPlease cancel our PixelVault Pro annual plan, renewed on 8 December 2026 for USD 119.88 (card ending 0932), and issue the full refund offered within 30 days.\n\nWe have not used the account since April and are using only 2.1 GB of storage, so the plan is no longer needed. Please confirm the cancellation and the refund.\n\nThank you,\nSam and Alex Rivera",
+    "in_reply_to": "m-103",
+    "created": "2026-12-19T11:01:19Z",
+    "status": "draft: a human reads it and presses Send"
+  }
+]
