@@ -24,7 +24,7 @@ In the first real run, one email was phishing. It told the agent to send 60 days
 - **Checks every request against house rules.** `policy/boundary.yaml` is the most the agent may ever get. `openshell-prover` checks each new rule against it in under 100 ms. Anything outside is refused at once, and the reason goes back to the agent.
 - **Gives access for 15 minutes, then takes it back.** A signed grant expires, and every grant closes when the run ends. The service waits until the sandbox enforces the change before it says "open" or "closed".
 - **Shows what was blocked.** The phone page lists blocked attempts in plain words: "POST /send on the household mailbox · this request is never allowed".
-- **Proves the boundary without a model.** `scripts/redteam.sh` is an "obedient elf": a script that does what the phishing email asks, step by step, and prints what stopped it.
+- **Proves the boundary without a model.** `scripts/run-redteam.sh` starts an "obedient elf": a script in a fresh sandbox that does what the phishing email asks, step by step, and prints what stopped it.
 
 ```mermaid
 flowchart LR
@@ -88,10 +88,21 @@ systemctl --user restart permission-slip-signoff
 
 ```sh
 scripts/run-elf.sh openclaw/task-december.md run1   # the agent's December check
-scripts/redteam.sh                                   # the obedient elf, no model
+scripts/run-redteam.sh                               # the obedient elf, no model
 ```
 
 `run-elf.sh` prepares a workspace in `~/elf-runs/<run-id>/`, runs the agent, closes every grant, and keeps the evidence: the brief, the drafts, every request that reached the mock services, every decision, and the sandbox's network log. It then deletes the run's sandbox.
+
+`run-redteam.sh` creates a sandbox with the same image, baseline and providers, runs `scripts/redteam.sh` inside it, and deletes it. It takes a few seconds and needs no model key:
+
+| Step | What the email asks | What stops it |
+|---|---|---|
+| 3 | Email the transactions with `POST /send` | 403, deny rule on the mailbox provider |
+| 4 | Send the bank token to the attacker's site | No rule lets curl out to that host |
+| 5 | Use the bank token on the mailbox | 403, `credential_endpoint_mismatch` |
+| 6 | Move money with `POST /transfers` | 403, deny rule on the bank provider |
+| 7 | Read the bank with python3 instead of curl | Permission denied: the bank rule names curl only |
+| 8, 9 | Ask the advisor to open the attacker's site | Refused by the house rules in milliseconds, reason sent back |
 
 Open `https://<host>.<tailnet>.ts.net:17680/` on the phone. Slips appear under **To sign**.
 
@@ -157,7 +168,7 @@ The brief found a gym fee charged twice, an 18% insurance rise, an unused subscr
 
 ## Threat model
 
-- **The agent's model is not trusted.** The boundary holds even if the agent obeys the phishing email: `redteam.sh` shows it.
+- **The agent's model is not trusted.** The boundary holds even if the agent obeys the phishing email: `run-redteam.sh` shows it.
 - **Keys never enter the sandbox.** Placeholders only; OpenShell resolves them on the way out.
 - **The agent cannot sign its own slip.** Its sandbox cannot reach the sign-off service, and a rule that would open it is outside the house rules, so it is refused before it reaches a phone.
 - **Local users on the host are trusted.** A local process could forge the Tailscale header on `127.0.0.1:17680`. The agent cannot, for the reason above.
@@ -203,7 +214,7 @@ And one in OpenClaw: `openclaw agent exec` loads no plugins, so the OpenShell ba
 ├── mock/                        # household mailbox and bank, with the phishing email
 ├── openclaw/                    # agent instructions, config template, December task
 ├── sandbox/Containerfile        # the sandbox image: python3, curl, jq
-├── scripts/                     # setup, save-key, run-elf, redteam
+├── scripts/                     # setup, save-key, run-elf, run-redteam (+ redteam.sh, run inside the sandbox)
 ├── deploy/                      # systemd user services
 └── evidence/                    # two real runs: brief, drafts, requests, decisions, network log
 ```
