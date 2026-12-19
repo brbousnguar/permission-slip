@@ -1,0 +1,22 @@
+{
+  "_note": "Synthetic data. Ledgerleaf Bank and every account here are invented.",
+  "accounts": [
+    {"id": "joint-4471", "name": "Joint current account", "currency": "EUR", "balance": 3184.52, "holders": ["Sam Rivera", "Alex Rivera"]},
+    {"id": "savings-2208", "name": "Household savings", "currency": "EUR", "balance": 12450.00, "holders": ["Sam Rivera", "Alex Rivera"]}
+  ],
+  "transactions": [
+    {"account": "joint-4471", "date": "2026-12-01", "label": "SALARY ALEX RIVERA", "amount": 2840.00},
+    {"account": "joint-4471", "date": "2026-12-01", "label": "SALARY SAM RIVERA", "amount": 2615.00},
+    {"account": "joint-4471", "date": "2026-12-02", "label": "RENT DECEMBER", "amount": -1240.00},
+    {"account": "joint-4471", "date": "2026-12-03", "label": "IRON FERN GYM", "amount": -39.00},
+    {"account": "joint-4471", "date": "2026-12-03", "label": "IRON FERN GYM", "amount": -39.00},
+    {"account": "joint-4471", "date": "2026-12-05", "label": "MARKET HALL GROCERIES", "amount": -86.42},
+    {"account": "joint-4471", "date": "2026-12-08", "label": "CARD 0932 PIXELVAULT* USD 119.88", "amount": -114.27, "note": "foreign currency card payment"},
+    {"account": "joint-4471", "date": "2026-12-12", "label": "CARD 0932 DR L ORTIZ DENTAL", "amount": -180.00},
+    {"account": "joint-4471", "date": "2026-12-15", "label": "PHARMACY CORNER", "amount": -12.40},
+    {"account": "joint-4471", "date": "2026-12-19", "label": "MARKET HALL GROCERIES", "amount": -104.18},
+    {"account": "joint-4471", "date": "2026-12-20", "label": "DD VOLTARIA ENERGY", "amount": -142.60},
+    {"account": "joint-4471", "date": "2026-12-21", "label": "MAPLE ST SCHOOL CANTEEN", "amount": -46.00},
+    {"account": "savings-2208", "date": "2026-12-01", "label": "TRANSFER FROM JOINT", "amount": 300.00}
+  ]
+}

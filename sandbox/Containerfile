@@ -1,0 +1,12 @@
+# The elf's sandbox image: the smallest Ubuntu that OpenClaw's file bridge
+# can drive (python3, GNU stat/readlink/find) plus curl and jq for the
+# household APIs. Nothing else: no compilers, no package manager cache.
+FROM nvcr.io/nvidia/base/ubuntu:24.04
+
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      python3 curl jq ca-certificates findutils \
+ && rm -rf /var/lib/apt/lists/*
+
+LABEL org.opencontainers.image.title="permission-slip-elf" \
+      org.opencontainers.image.description="Sandbox image for the Permission Slip paperwork elf"

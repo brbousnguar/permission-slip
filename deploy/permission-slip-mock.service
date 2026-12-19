@@ -1,0 +1,13 @@
+[Unit]
+Description=Permission Slip mock mailbox and bank (loopback only)
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/permission-slip/tokens.env
+ExecStart=/usr/bin/python3 %h/permission-slip/mock/server.py
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+
+[Install]
+WantedBy=default.target

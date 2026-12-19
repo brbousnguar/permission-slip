@@ -1,0 +1,24 @@
+# The bank token resolves only here: curl, the mock bank, read routes.
+# Moving money is a human's job, so /transfers is denied at the HTTP layer.
+id: household-bank
+display_name: Household bank (mock)
+description: Read accounts and transactions. Never pay or transfer.
+category: data
+credentials:
+  - name: api_token
+    description: Bank API token
+    env_vars: [BANK_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  - host: host.openshell.internal
+    port: 17682
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: /accounts }
+      - allow: { method: GET, path: "/accounts/*/transactions" }
+    deny_rules:
+      - { method: "*", path: /transfers }
+binaries: [/usr/bin/curl]

@@ -1,0 +1,17 @@
+# What the elf may do on every run, before anyone signs anything.
+# Mail and bank access come from the two providers (policy/providers/),
+# so their tokens and their network rules travel together.
+# Anything else on the network starts denied. The elf can ask for more
+# through OpenShell's policy advisor; the house rules decide what can be
+# signed, and a person signs it on their phone.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only: [/usr, /lib, /proc, /dev/urandom, /etc, /var/log]
+  read_write: [/sandbox, /tmp, /dev/null]
+
+landlock:
+  compatibility: best_effort
+
+network_policies: {}

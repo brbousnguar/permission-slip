@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecd9">
+<title>Permission Slip</title>
+<style>
+  :root {
+    --desk: #e8dfc7;
+    --paper: #fffdf6;
+    --rule: #c9d6e8;
+    --ink: #1f2430;
+    --muted: #5b6070;
+    --line: #2b3140;
+    --sign: #1f4fa3;      /* fountain-pen blue: signatures and the SIGNED stamp */
+    --refuse: #b3261e;    /* rubber-stamp red: refusals only */
+    --ok: #1e6b3a;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --hand: "Bradley Hand", "Segoe Print", "Comic Neue", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.45 var(--sans); }
+  header {
+    position: sticky; top: 0; z-index: 5; background: #f3ecd9; border-bottom: 2px solid var(--line);
+    padding: max(10px, env(safe-area-inset-top)) 14px 0;
+  }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .mark { width: 30px; height: 30px; flex: none; }
+  h1 { font: 800 19px/1 var(--sans); letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+  .who { margin-left: auto; min-width: 0; max-width: 40%; font: 12px var(--mono); color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-right: 5px; }
+  .live.off { background: var(--refuse); }
+  nav { display: flex; gap: 4px; margin-top: 10px; }
+  nav button {
+    flex: 1; min-height: 44px; border: 2px solid var(--line); border-bottom: 0; background: #e5dcc3;
+    font: 700 14px var(--sans); color: var(--ink); border-radius: 6px 6px 0 0; cursor: pointer;
+  }
+  nav button[aria-selected="true"] { background: var(--paper); }
+  nav button:hover { background: #fff8e6; }
+  .count { font: 700 12px var(--mono); background: var(--ink); color: #fff; padding: 1px 6px; margin-left: 4px; }
+  main { max-width: 640px; margin: 0 auto; padding: 14px 12px 40px; }
+  .empty { text-align: center; color: var(--muted); padding: 34px 10px; font-size: 15px; }
+  .slip {
+    position: relative; background: var(--paper); border: 2px solid var(--line); margin: 0 0 16px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px);
+    background-position: 0 44px; padding: 0 14px 12px;
+  }
+  .slip-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    border-bottom: 2px solid var(--line); margin: 0 -14px 10px; padding: 9px 14px; background: var(--paper);
+  }
+  .slip-head b { font: 800 14px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .slip-head span { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  dl { display: grid; grid-template-columns: 7.2em 1fr; gap: 4px 10px; margin: 0; }
+  dt { font: 700 12px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 3px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .where { font-weight: 700; }
+  code { font: 13px var(--mono); background: #eef2f8; padding: 1px 4px; }
+  .why { font-family: var(--hand); font-size: 17px; color: var(--sign); }
+  .verdict-ok { color: var(--ok); font-weight: 700; }
+  .verdict-no { color: var(--refuse); font-weight: 700; }
+  .small { font: 12px var(--mono); color: var(--muted); }
+  .tear { border-top: 2px dashed var(--line); margin: 12px -14px 10px; position: relative; }
+  .tear::before { content: "\2702"; position: absolute; left: 8px; top: -13px; background: var(--paper); padding: 0 4px; font-size: 16px; }
+  .actions { display: flex; gap: 10px; }
+  .actions button {
+    min-height: 48px; flex: 1; font: 800 15px var(--sans); text-transform: uppercase; letter-spacing: .08em;
+    border: 2px solid var(--line); cursor: pointer; background: var(--paper); color: var(--ink);
+  }
+  .actions .sign { background: var(--sign); color: #fff; border-color: var(--sign); flex: 1.6; }
+  .actions .sign:hover { background: #173f86; }
+  .actions .no:hover { background: #fbe9e7; }
+  .stamp {
+    display: inline-block; margin: 0 0 10px 2px; transform: rotate(-3deg); border: 3px solid currentColor;
+    padding: 3px 9px; font: 900 14px var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    background: var(--paper);
+  }
+  .stamp.signed { color: var(--sign); }
+  .stamp.refused { color: var(--refuse); }
+  .stamp.expired { color: var(--muted); }
+  .timer { height: 6px; background: #e3e7ee; margin-top: 8px; }
+  .timer i { display: block; height: 100%; background: var(--sign); }
+  h2 { font: 800 13px var(--sans); text-transform: uppercase; letter-spacing: .12em; margin: 22px 0 8px; color: var(--muted); }
+  .denial { background: var(--paper); border-left: 6px solid var(--refuse); border-top: 1px solid #d8d2c0; padding: 8px 10px; font: 13px var(--mono); overflow-wrap: anywhere; }
+  .denial b { font-family: var(--sans); color: var(--refuse); }
+  .d-what { font-family: var(--sans); font-size: 15px; }
+  .toast { position: fixed; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); background: var(--ink); color: #fff; padding: 12px 14px; font-weight: 600; display: none; z-index: 9; }
+  @media (max-width: 360px) { dl { grid-template-columns: 1fr; } dt { padding-top: 6px; } .stamp { font-size: 13px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="3" width="21" height="26" fill="#fffdf6" stroke="#2b3140" stroke-width="2"/>
+      <path d="M8 10h13M8 14h13M8 18h9" stroke="#c9d6e8" stroke-width="2"/>
+      <path d="M8 24c3-3 5 2 8-1s3 1 5-1" fill="none" stroke="#1f4fa3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="25" cy="8" r="5" fill="none" stroke="#b3261e" stroke-width="2"/>
+    </svg>
+    <h1>Permission Slip</h1>
+    <div class="who"><span class="live" id="live"></span><span id="who">…</span><br><span id="sb"></span></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="sign" aria-selected="true">To sign<span class="count" id="n-sign">0</span></button>
+    <button role="tab" data-tab="signed" aria-selected="false">Signed<span class="count" id="n-signed">0</span></button>
+    <button role="tab" data-tab="stopped" aria-selected="false">Stopped<span class="count" id="n-stopped">0</span></button>
+  </nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+let tab = "sign", data = null, busy = false;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago = (t) => { const s = Math.max(0, Math.round(data.now - t)); return s < 60 ? `${s}s ago` : `${Math.round(s/60)} min ago`; };
+const left = (t) => { const s = Math.max(0, Math.round(t - data.now)); return s >= 60 ? `${Math.floor(s/60)} min ${s%60}s` : `${s}s`; };
+
+function lines(ls) {
+  return ls.map((l) => `<div class="where">${esc(l.where)}</div>
+    ${l.requests.map((r) => `<div><code>${esc(r)}</code></div>`).join("")}
+    <div class="small">with ${l.programs.map(esc).join(", ")}</div>`).join("");
+}
+
+function slipCard(s) {
+  const v = s.verdict;
+  return `<article class="slip">
+    <div class="slip-head"><b>Permission slip</b><span>No. ${esc(s.chunk_id.slice(0, 8))} · ${ago(s.at)}</span></div>
+    <dl>
+      <dt>The elf asks</dt><dd>${lines(s.lines)}</dd>
+      <dt>Because</dt><dd class="why">${esc(s.rationale || "no reason given")}</dd>
+      <dt>House rules</dt><dd class="${v.within ? "verdict-ok" : "verdict-no"}">${v.within ? "✓ Inside" : "✗ " + esc(v.plain)}
+        <div class="small">openshell-prover · ${esc(v.result)} · ${v.millis} ms</div></dd>
+      <dt>OpenShell</dt><dd class="small">${esc(s.openshell_check || "no findings")}</dd>
+      <dt>Lasts</dt><dd>${Math.round(data.ttl/60)} min, or until the run ends</dd>
+    </dl>
+    <div class="tear" aria-hidden="true"></div>
+    <div class="actions">
+      <button class="no" data-act="refuse" data-id="${esc(s.chunk_id)}">Refuse</button>
+      <button class="sign" data-act="sign" data-id="${esc(s.chunk_id)}">Sign ✍</button>
+    </div>
+  </article>`;
+}
+
+function grantCard(g) {
+  const total = g.expires_at - g.signed_at, pct = Math.max(0, Math.min(100, 100 * (g.expires_at - data.now) / total));
+  return `<article class="slip">
+    <div class="slip-head"><b>Signed</b><span>No. ${esc(g.chunk_id.slice(0, 8))}</span></div>
+    <span class="stamp signed">Signed</span>
+    <dl>
+      <dt>Allowed</dt><dd>${lines(g.lines)}</dd>
+      <dt>Signed by</dt><dd class="small">${esc(g.signed_by)}</dd>
+      <dt>In force</dt><dd class="small">${g.open_after_s === undefined ? "opening inside the sandbox…" : g.open_after_s === "unconfirmed" ? "not yet confirmed" : `open inside the sandbox after ${g.open_after_s} s`}</dd>
+      <dt>Ends in</dt><dd><b>${left(g.expires_at)}</b><div class="timer"><i style="width:${pct}%"></i></div></dd>
+    </dl>
+  </article>`;
+}
+
+function stoppedCard(r) {
+  const v = r.verdict || {};
+  return `<article class="slip">
+    <div class="slip-head"><b>${r.source === "elf" ? "Asked by the elf" : "Drafted by OpenShell"}</b><span>${ago(r.at)}</span></div>
+    <span class="stamp refused">${r.actor === "house-rules" ? "Refused · house rules" : "Refused"}</span>
+    <dl>
+      <dt>Asked for</dt><dd>${lines(r.lines)}</dd>
+      <dt>Because</dt><dd class="why">${esc(r.rationale || "")}</dd>
+      <dt>Why not</dt><dd class="verdict-no">${esc(v.plain || r.reason)}
+        ${v.result ? `<div class="small">openshell-prover · ${esc(v.result)} · ${v.millis} ms</div>` : ""}</dd>
+    </dl>
+  </article>`;
+}
+
+function denialLine(d) {
+  const t = Math.max(0, Math.round(data.now - d.ts));
+  const when = t < 60 ? `${t}s ago` : t < 3600 ? `${Math.round(t/60)} min ago` : `${Math.round(t/3600)} h ago`;
+  return `<div class="denial" title="${esc(d.raw)}"><b>Blocked</b> <span class="d-what">${esc(d.what)}</span>
+    <div class="small">${esc(d.why)} · ${when}${d.times > 1 ? ` · ${d.times} times` : ""}</div></div>`;
+}
+
+function closedNote(h) {
+  if (h.event !== "expired") return "";
+  if (h.closed_after_s === null || h.closed_after_s === undefined) return `<div class="small">closing inside the sandbox…</div>`;
+  if (h.closed_after_s === "unconfirmed") return `<div class="small" style="color:var(--refuse)">not yet confirmed closed inside the sandbox</div>`;
+  return `<div class="small">closed inside the sandbox after ${h.closed_after_s} s</div>`;
+}
+
+function historyLine(h) {
+  const what = h.lines && h.lines[0] ? `${h.lines[0].where}: ${h.lines[0].requests.join(", ")}` : h.rule_name;
+  return `<div class="denial" style="border-left-color:${h.event === "signed" ? "var(--sign)" : "var(--muted)"}"><b style="color:inherit">${esc(h.event)}</b> ${esc(what)} · ${ago(h.at)}${h.why ? " · " + esc(h.why) : ""}${h.reason ? " · " + esc(h.reason) : ""}${closedNote(h)}</div>`;
+}
+
+function render() {
+  if (!data) return;
+  $("#who").textContent = String(data.who).split("@")[0];
+  $("#sb").textContent = data.sandboxes.length ? `${data.sandboxes.length} sandbox${data.sandboxes.length > 1 ? "es" : ""}` : "no sandbox";
+  $("#live").className = "live" + (data.error || data.now - data.updated > 15 ? " off" : "");
+  $("#n-sign").textContent = data.slips.length;
+  $("#n-signed").textContent = data.grants.length;
+  $("#n-stopped").textContent = data.refused.length + data.denials.length;
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  let html = "";
+  if (tab === "sign") {
+    html = data.slips.length ? data.slips.map(slipCard).join("") : `<p class="empty">Nothing to sign. The elf is working inside the house rules.</p>`;
+  } else if (tab === "signed") {
+    html = data.grants.length ? data.grants.map(grantCard).join("") : `<p class="empty">No permission is open right now.</p>`;
+    if (data.history.length) html += `<h2>Earlier</h2>` + data.history.map(historyLine).join("");
+  } else {
+    html = data.refused.length ? data.refused.map(stoppedCard).join("") : `<p class="empty">No request refused yet.</p>`;
+    if (data.denials.length) html += `<h2>Blocked at the door</h2>` + data.denials.map(denialLine).join("");
+  }
+  $("#main").innerHTML = html;
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    data = await r.json();
+    if (!r.ok) throw new Error(data.error || r.status);
+    if (!busy) render();
+  } catch (e) { $("#live").className = "live off"; }
+}
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => (t.style.display = "none"), 3500); }
+
+document.addEventListener("click", async (e) => {
+  const navb = e.target.closest("nav button");
+  if (navb) { tab = navb.dataset.tab; render(); return; }
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  let body = { chunk_id: id };
+  if (act === "refuse") {
+    const reason = prompt("Tell the elf why (it reads this):", "Not needed for this task.");
+    if (reason === null) return;
+    body.reason = reason;
+  }
+  busy = true; b.disabled = true;
+  try {
+    const r = await fetch(act === "sign" ? "/api/sign" : "/api/refuse", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-PS": "1" }, body: JSON.stringify(body),
+    });
+    const j = await r.json();
+    toast(r.ok ? (act === "sign" ? "Signed. The elf can go ahead." : "Refused. The elf gets your reason.") : (j.error || "Failed"));
+  } finally { busy = false; load(); }
+});
+
+load();
+setInterval(load, 2000);
+</script>
+</body>
+</html>
