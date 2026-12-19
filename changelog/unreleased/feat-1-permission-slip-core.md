@@ -4,3 +4,4 @@
 - House rules (`policy/boundary.yaml`) checked by `openshell-prover` on every policy-advisor proposal: one-rule checks in milliseconds, anything outside refused with the counterexample sent back to the agent (#1)
 - Sign-off service and phone page: plain-language permission slips, Sign or Refuse, grants that expire and are confirmed closed inside the sandbox, refusals and blocked attempts in plain words (#1)
 - `scripts/redteam.sh`, an "obedient elf" with no model that does what the phishing email asks, and `scripts/run-elf.sh` for an OpenClaw run inside the sandbox (#1)
+- `scripts/save-key.sh`: saves the Anthropic key on the Dell from a hidden paste, after Anthropic accepts it (#1)
