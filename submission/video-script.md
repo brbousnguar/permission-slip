@@ -4,6 +4,8 @@ Under 3 minutes. Two things on screen: a terminal on the Dell (as `elf`) and the
 
 ## Before recording
 
+On the Dell, as `elf`: `ssh elf@brahiminspiron`, then `cd ~/permission-slip`.
+
 1. Clear the board, so the phone opens empty:
    ```bash
    systemctl --user stop permission-slip-signoff
@@ -13,6 +15,14 @@ Under 3 minutes. Two things on screen: a terminal on the Dell (as `elf`) and the
 2. Check that no sandbox is left: `openshell sandbox list`.
 3. Open the sign-off page on the phone, signed in with an allowed login. Turn on Do Not Disturb.
 4. Terminal: large font, light theme, a short prompt. Nothing on screen shows an email address, a token or a tailnet name.
+5. Keep the tailnet name off the phone clip: Safari's address bar shows it. Add the page to the Home Screen and open it from there. If a bar still shows, crop it out in Photos (Edit, then crop) before you upload.
+6. Start both recordings before the run: on the Mac, ⌘⇧5 then Record Selected Window on the terminal; on the iPhone, Control Centre then Screen Recording.
+
+## The two runs
+
+- The elf: `scripts/run-elf.sh "" take1` (the empty first argument keeps the default task). The slip reaches the phone after about a minute and the run waits for your Sign. The brief is then in `~/elf-runs/take1/workspace/december-brief.md`. Use `take2` for a second take.
+- The red team: `scripts/run-redteam.sh`. No model and no phone step; it takes a few seconds. Film the phone's **Stopped** tab afterwards.
+- After the rehearsal, clear the board again (step 1) so the take starts empty.
 
 ## Scenes
 

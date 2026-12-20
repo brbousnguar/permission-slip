@@ -86,13 +86,13 @@ One for OpenClaw too: `openclaw agent exec` loads no plugins, so the OpenShell b
 
 ## Setup
 
-Everything is in the repository: REPO_URL
+Everything is in the repository: https://github.com/brbousnguar/permission-slip
 
 - `scripts/setup.sh` sets up the providers, the mock mailbox and bank, the policy advisor, the sandbox image and the sign-off service.
 - `scripts/run-elf.sh` runs the elf and keeps the evidence: the brief, the drafts, every request that reached the mock services, every decision, and the sandbox's network log.
 - `scripts/run-redteam.sh` runs the obedient script in a fresh sandbox, in a few seconds, with no model key.
 - `evidence/run1/` and `evidence/run2/` are two real runs.
 
-Model provider: Anthropic. The elf runs on Claude Opus 5.5 (`anthropic/claude-opus-5-5`) through the Anthropic API, called from the host. A run costs about $0.32. The family, the mailbox and the bank are mock data I wrote for this; no real account is involved. Built with OpenClaw 2026.12.16 and OpenShell 0.1.12. I built it with help from an AI coding assistant.
+Model provider: Anthropic. The elf runs on Claude Opus 5.5 (`anthropic/claude-opus-5-5`) through the Anthropic API, called from the host. A run costs about $0.32. The family, the mailbox and the bank are mock data I wrote for this; no real account is involved. Built with OpenClaw 2026.12.16 and OpenShell 0.1.12.
 
 Try `run-redteam.sh` against your own policy, and tell me what gets through.

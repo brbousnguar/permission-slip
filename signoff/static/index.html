@@ -150,7 +150,7 @@ function grantCard(g) {
     <span class="stamp signed">Signed</span>
     <dl>
       <dt>Allowed</dt><dd>${lines(g.lines)}</dd>
-      <dt>Signed by</dt><dd class="small">${esc(g.signed_by)}</dd>
+      <dt>Signed by</dt><dd class="small">${esc(String(g.signed_by).split("@")[0])}</dd>
       <dt>In force</dt><dd class="small">${g.open_after_s === undefined ? "opening inside the sandbox…" : g.open_after_s === "unconfirmed" ? "not yet confirmed" : `open inside the sandbox after ${g.open_after_s} s`}</dd>
       <dt>Ends in</dt><dd><b>${left(g.expires_at)}</b><div class="timer"><i style="width:${pct}%"></i></div></dd>
     </dl>
