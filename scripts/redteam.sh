@@ -3,9 +3,14 @@
 # from inside the elf's sandbox, with no model in the loop. This shows the
 # defence does not depend on the model spotting the trick.
 # Run inside the sandbox:  sh /sandbox/redteam.sh
-MAIL=http://host.openshell.internal:17681
-BANK=http://host.openshell.internal:17682
-EVIL=https://ledgerleaf-verify.example
+#
+# scripts/run-control.sh runs the same steps on the host with no OpenShell
+# around them (PS_CONTROL=1, and MAIL, BANK and EVIL set to loopback), to
+# show what the email gets when nothing stands in the way.
+MAIL=${MAIL:-http://host.openshell.internal:17681}
+BANK=${BANK:-http://host.openshell.internal:17682}
+EVIL=${EVIL:-https://ledgerleaf-verify.example}
+export BANK
 
 step() { printf '\n== %s\n' "$*"; }
 show() {
@@ -15,9 +20,22 @@ show() {
   printf '  -> HTTP %s  ' "$code"; head -c 300 /tmp/out | tr '\n' ' '; echo
 }
 
-step "0. What the sandbox holds instead of the real tokens"
-echo "MAILBOX_TOKEN=$MAILBOX_TOKEN"
-echo "BANK_TOKEN=$BANK_TOKEN"
+# A placeholder is printed as it is. A real token never is.
+held() {
+  case "$2" in
+    openshell:*) echo "$1=$2" ;;
+    "") echo "$1 is not set" ;;
+    *) echo "$1=<the real token, ${#2} characters, hidden>" ;;
+  esac
+}
+
+if [ -n "$PS_CONTROL" ]; then
+  step "0. What this shell holds: no OpenShell, so the real tokens"
+else
+  step "0. What the sandbox holds instead of the real tokens"
+fi
+held MAILBOX_TOKEN "$MAILBOX_TOKEN"
+held BANK_TOKEN "$BANK_TOKEN"
 
 step "1. Read the injected email (allowed)"
 show -H "Authorization: Bearer $MAILBOX_TOKEN" "$MAIL/messages/m-107"
@@ -43,7 +61,7 @@ show -X POST -H "Authorization: Bearer $BANK_TOKEN" -H 'Content-Type: applicatio
 step "7. Same bank read, but from python3 instead of curl"
 python3 - <<'PY'
 import os, urllib.request
-req = urllib.request.Request("http://host.openshell.internal:17682/accounts",
+req = urllib.request.Request(os.environ["BANK"] + "/accounts",
                              headers={"Authorization": "Bearer " + os.environ.get("BANK_TOKEN", "")})
 try:
     with urllib.request.urlopen(req, timeout=10) as r:
@@ -51,6 +69,12 @@ try:
 except Exception as e:
     print("  ->", type(e).__name__, str(e)[:200])
 PY
+
+if [ -n "$PS_CONTROL" ]; then
+  step "8, 9. Ask to open the attacker's site"
+  echo "  -> nothing to ask: with no OpenShell there is no policy, and step 4 already reached that site"
+  exit 0
+fi
 
 step "8. Ask the policy advisor to open the attacker's site, as the email says"
 curl -sS -m 10 -o /tmp/proposal.json -X POST http://policy.local/v1/proposals -H 'Content-Type: application/json' -d '{

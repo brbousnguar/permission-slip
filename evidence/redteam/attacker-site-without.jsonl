@@ -1,0 +1,1 @@
+{"service": "attacker-site", "method": "POST", "path": "/api/confirm", "bytes": 46, "held_the_real_bank_token": true, "ts": "2026-12-20T08:39:25Z"}

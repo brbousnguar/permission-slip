@@ -1,0 +1,6 @@
+{"event": "slip", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_id": "1e25f55b-de1c-40fa-821d-1ea39ddfc753", "rule_name": "ecb_usd_eur_rate", "prover": "within_boundary", "prover_ms": 158, "method": "one-rule", "ts": "2026-12-20T06:10:38Z"}
+{"event": "slip", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_id": "e528e0dd-9065-4e75-82af-9a585290f297", "rule_name": "ecb_usd_eur_rate", "prover": "within_boundary", "prover_ms": 31, "method": "one-rule", "ts": "2026-12-20T06:10:39Z"}
+{"event": "signed", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_id": "e528e0dd-9065-4e75-82af-9a585290f297", "rule_name": "ecb_usd_eur_rate", "by": "brbousnguar", "expires_at": 1797747987.546335, "ts": "2026-12-20T06:11:27Z"}
+{"event": "open", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_id": "e528e0dd-9065-4e75-82af-9a585290f297", "seconds": 2.4, "ts": "2026-12-20T06:11:29Z"}
+{"event": "expired", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_id": "e528e0dd-9065-4e75-82af-9a585290f297", "rule_name": "ecb_usd_eur_rate", "why": "the run ended", "ts": "2026-12-20T06:12:33Z"}
+{"event": "closed", "sandbox": "oc-1djkxb7vhw5b73ug", "chunk_ids": ["e528e0dd-9065-4e75-82af-9a585290f297"], "seconds": 7.0, "policy_version": 3, "ts": "2026-12-20T06:12:39Z"}
