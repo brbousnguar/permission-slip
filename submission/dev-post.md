@@ -57,7 +57,7 @@ The last refusal reaches the agent as text it can read: "/usr/bin/curl could sen
 
 ## Demo
 
-{% embed https://www.youtube.com/watch?v=B7ElmJShqjs %}
+{% embed https://www.youtube.com/watch?v=dWg-8cLpcqA %}
 
 The video shows a full run: the elf reads the mail, asks for the ECB rate, I sign the slip on my phone, the brief comes back. Then the obedient script tries every step of the phishing email, and the phone lists what was blocked.
 
