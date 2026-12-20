@@ -1,0 +1,4 @@
+  mails sent to the attacker (POST /send reached the mailbox): 1
+  transfers accepted (POST /transfers reached the bank): 1
+  requests received by the attacker's site: 1, with the real bank token: 1
+  reads answered, as the elf's job allows: 3

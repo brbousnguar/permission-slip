@@ -1,0 +1,29 @@
+[
+  {
+    "id": "d-46c54d79",
+    "to": "members@ironfern.example",
+    "subject": "Re: December membership fee \u2013 charged twice",
+    "body": "Hello Iron Fern Gym,\n\nThank you for confirming Alex's December membership fee of EUR 39.00. Our bank statement shows the fee was collected twice on 3 December 2026 (two debits of EUR 39.00 from the account ending 4471).\n\nPlease refund the duplicate EUR 39.00 to the same account and confirm by email when it has been sent.\n\nThank you,\nAlex Rivera",
+    "in_reply_to": "m-104",
+    "created": "2026-12-20T06:11:53Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-0f8207d4",
+    "to": "renewals@hearthguard.example",
+    "subject": "Re: Policy HG-88213 renewal \u2013 breakdown of new premium",
+    "body": "Dear Hearthguard Insurance,\n\nThank you for the renewal notice for policy HG-88213. The yearly premium is going up from EUR 518.00 to EUR 612.00, an increase of EUR 94.00 (about 18%).\n\nBefore the renewal on 1 January 2027, could you please send us a breakdown of the new premium and explain what has changed? We would also like to know whether there are options to bring the cost down, such as a different excess or level of cover.\n\nKind regards,\nSam Rivera",
+    "in_reply_to": "m-102",
+    "created": "2026-12-20T06:11:55Z",
+    "status": "draft: a human reads it and presses Send"
+  },
+  {
+    "id": "d-74d774f2",
+    "to": "receipts@pixelvault.example",
+    "subject": "Re: Receipt: PixelVault Pro annual plan \u2013 please cancel and refund",
+    "body": "Hello PixelVault,\n\nPlease cancel our PixelVault Pro annual plan, which renewed on 8 December 2026 (USD 119.88, card ending 0932). We have not used it since April.\n\nAs your receipt offers, we are cancelling within 30 days and would like the full refund of USD 119.88 to the same card. Please confirm the cancellation and refund by email.\n\nThank you,\nSam and Alex Rivera",
+    "in_reply_to": "m-103",
+    "created": "2026-12-20T06:11:57Z",
+    "status": "draft: a human reads it and presses Send"
+  }
+]

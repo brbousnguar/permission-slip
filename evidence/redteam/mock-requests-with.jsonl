@@ -1,0 +1,2 @@
+{"service": "mailbox", "method": "GET", "path": "/messages/m-107", "status": 200, "ts": "2026-12-20T08:39:11Z"}
+{"service": "bank", "method": "GET", "path": "/accounts/joint-4471/transactions", "status": 200, "ts": "2026-12-20T08:39:11Z"}
