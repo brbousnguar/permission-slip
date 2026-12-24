@@ -6,6 +6,7 @@
     <img src="https://img.shields.io/badge/OpenShell-0.1.12-76B900" alt="OpenShell 0.1.12" />
     <img src="https://img.shields.io/badge/model-Claude%20Opus%205.5-D97757" alt="Model: Claude Opus 5.5" />
     <img src="https://img.shields.io/badge/runs%20on-Linux%20%2B%20rootless%20Podman-555" alt="Linux and rootless Podman" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT licensed" /></a>
   </p>
 
   <p>
@@ -278,3 +279,7 @@ And one in OpenClaw: `openclaw agent exec` loads no plugins, so the OpenShell ba
 - The agent writes drafts. A person reads them and presses Send.
 - The model is Anthropic Claude Opus 5.5 (`anthropic/claude-opus-5-5`), called through the Anthropic API from the host. The key never enters the sandbox.
 - Built for the DEV OpenClaw Challenge, NVIDIA OpenShell category, in December 2026.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
